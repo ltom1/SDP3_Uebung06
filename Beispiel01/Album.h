@@ -5,27 +5,49 @@
 
 #include <vector>
 
+/// @author Philip Ackermann
+/// @date 02.12.2026
+/// @brief An Album
+/// 
+/// Stores the associated artist and the Songs of the Album
 class Album : public PlaylistElement
 {
 public:
+	// gets Song access to Album::Add
+	friend class Song;
+
+	/// @brief std::weak_ptr of this class
 	using WPtr = std::weak_ptr<Album>;
 	
+	/// @brief std::shared_ptr of this class
 	using SPtr = std::shared_ptr<Album>;
 
+	/// @brief CTor
+	/// @praram[in] name The name of the Album
+	/// @praram[in] artist The name of the Album
+	Album(std::string const& name, std::string const& artist);
 
-	Album(std::string const& name, std::string artist);
-
+	/// @brief Accepts a Visitor
+	/// @param[in] visitor The Visitor to accept
+	/// 
+	/// Processes the operation of the corresponding Visitor to the Album
 	void Accept(IPlaylistVisitor& visitor) const override;
 
+	/// @returns The artist of the Album
 	std::string_view GetArtist() const;
 
 
 private:
 	
+	/// @brief Adds a Song to the Album
+	/// @param[in] song The Song to add
 	void Add(Song::SPtr song);
 
+
+	/// @brief The artist of the Album
 	std::string mArtist;
 
+	/// @brief The Songs of the Album
 	std::vector<Song::SPtr> mSongs;
 
 

@@ -89,6 +89,12 @@
 \end{itemize}
 
 \section{Anforderungsdefinition (Systemspezifikation)}
+Es soll eine Software für einen Musik-Player entwickelt werden. Dieser soll verscheide Musik Medien verwalten können. Musikmedien könne entweder einzelne Lieder, Alben oder Kollektionen sein. Ein Lied ist immer einem Album zugehörig und ein Album kann aus mehreren Liedern bestehen. Eine Kollektion kann Alben enthalten, aber auch einzelne Lieder (diese gehören zwar auch zu einem anderen Album, dieses soll aber nicht zur Gänze inkludiert werden). Außerdem soll eine Kollektion auch wiederum Kollektionen enthalten können, sodass eine Baumstruktur aufgebaut werden kann.
+
+Eine Kollektion soll nur ihren Namen speichern. Ein Album hat neben dem Namen auch die Daten des Interpreten gespeichert. Ein Lied speichert neben dem Namen auch die Spieldauer in Minuten des Liedes sowie eine Referenz auf das zugehörige Album um auf Album-Name und Interpret des Liedes zugreifen zu können.
+
+Dem Musik-Player sollen Musik Medien hinzugefügt sowie auch entfernt werden können. Eine Funktion zum Abspielen aller auf dem Musik-Player vorhanden Medien soll implementiert werden. Außerdem soll eine Suchfunktion entwickelt werden, welche einen gegebenen Substring in den Namen aller Musikmedien sucht und Ergebnisse mit Übereinstimmung ausgibt.
+
  
 \section{Systementwurf}
 
