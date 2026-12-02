@@ -65,7 +65,6 @@
 			\item PrintVisitor
 			\item MusicPlayer
 			\item PlaylistFactory
-			\item SongRepository
 		\end{itemize}
 	\end{itemize}
 	\item \doccoauthor
@@ -104,11 +103,11 @@ Für das Speichern der Musik-Medien wird ein \textbf{Composite}-Pattern verwende
 
 Alle \textbf{PlaylistElement}e werden mit der \textbf{PlaylistFactory}, einer einfachen \textbf{Factory}-Klasse, erzeugt. \textbf{PlaylistFactory} ist als \textbf{Singleton}-Klasse implementiert. Das wird durch die template-Basisklasse \textbf{SingletonBase} erreicht.\\
 
-Der allgemeine Container für Musik-Medien ist eine \textbf{Collection}, in der beliebig viele \textbf{PlaylistElement} shared\_ptr gespeichert sind. Dort können beliebig neue Elemente hinzugefügt und wieder entfernt werden.\\
+Der allgemeine Container für Musik-Medien ist eine \textbf{Collection}, in der beliebig viele \textbf{PlaylistElement} shared\_ptr gespeichert sind. Dort können beliebig neue Elemente hinzugefügt werden.\\
 
 Ein \textbf{Album} ist insofern speziell, da es nur \textbf{Song}s speichern kann und keine anderen Musik-Medien. Ein \textbf{Song} gehört immer zu einem \textbf{Album}, wenn das \textbf{Album} aus irgendeinem Grund nicht mehr existiert, ist der Interpret und das \textbf{Album} des \textbf{Song}s unbekannt.\\ 
 
-Die Dauer des \textbf{Song}s wird in Sekunden gespeichert und kann dann in die gefragten Minuten und Sekunden umgerechnet werden. Der Name des Songs wird natürlich auch gespeichert.\\ \textbf{Song} und \textbf{Album} sind somit absichtlich fest miteinander verbunden (und sogar \textit{friend}). Beim Konstruieren eines \textbf{Song}s muss das zugehörige \textbf{Album} mitgegeben werden, in dem mit der privaten \textbf{Add}-Methode der gerade erstellte \textbf{Song} registriert wird. Im \textbf{Song} muss auch eine Referenz auf das \textbf{Album} gespeichert werden.\\ 
+Die Dauer des \textbf{Song}s wird in Sekunden gespeichert und kann dann in die gefragten Minuten und Sekunden umgerechnet werden. Der Name des Songs wird natürlich auch gespeichert.\\ \textbf{Song} und \textbf{Album} sind somit absichtlich fest miteinander verbunden (und sogar \textit{friend}). Beim Konstruieren eines \textbf{Song}s muss das zugehörige \textbf{Album} mitgegeben werden, in dem mit der privaten \textbf{Add}-Methode der gerade erstellte \textbf{Song} registriert wird. Im \textbf{Song} muss auch eine Referenz auf das \textbf{Album} gespeichert werden. Im \textbf{Album} dürfen \textbf{Song}s nicht einfach beliebig hinzugefügt werden, da sonst \textbf{Song}s zu mehreren \textbf{Album}s gehören würden, was unerwünscht ist. Deswegen ist die \textbf{Add}-Methode private.\\ 
 
 Würde man hier in beide Richtungen shared\_ptr verwenden, so hätte man ein Problem mit zyklischer Abhängigkeit und müsste die Verbindungen immer wieder explizit aufbrechen, sonst kommt es zu Memory-Leaks $\rightarrow$ nicht RAII-konform.\\
 

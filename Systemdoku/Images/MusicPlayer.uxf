@@ -1,4 +1,4 @@
-<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><element><id>UMLClass</id><coordinates><x>867</x><y>609</y><w>234</w><h>126</h></coordinates><panel_attributes>Album
+<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><element><id>UMLClass</id><coordinates><x>784</x><y>624</y><w>208</w><h>112</h></coordinates><panel_attributes>Album
 -
 - mArtist: std::string
 -
@@ -10,11 +10,11 @@
 + GetArtist(): std::string
 
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>606</x><y>609</y><w>171</w><h>126</h></coordinates><panel_attributes>Song
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>512</x><y>624</y><w>216</w><h>112</h></coordinates><panel_attributes>Song
 -
 - mDuration: size_t
 -
-+ Song(name: std::string, Album)
++ Song(name: std::string, duration: size_t, Album)
 + Accept(IPlaylistVisitor): void
 
 + GetAlbumName(): std::string
@@ -22,7 +22,7 @@ bg=green</panel_attributes><additional_attributes></additional_attributes></elem
 + GetDuration(): size_t
 
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>714</x><y>339</y><w>261</w><h>126</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>648</x><y>384</y><w>232</w><h>112</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
 PlaylistElement
 -
 - mName: std::string
@@ -34,20 +34,20 @@ PlaylistElement
 /+ Accept(IPlaylistVisitor): void = 0/
 
 
-bg=red</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>768</x><y>609</y><w>117</w><h>45</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=red</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>624</y><w>80</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1
-- mAlbum</panel_attributes><additional_attributes>10;20;110;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1173</x><y>609</y><w>171</w><h>81</h></coordinates><panel_attributes>Collection
+- mAlbum</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1056</x><y>624</y><w>152</w><h>72</h></coordinates><panel_attributes>Collection
 -
++ Collection(name: std::string)
 + Accept(IPlaylistVisitor): void
 
 + Add(PlaylistElement): void
-+ Remove(PlaylistElement): void
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>966</x><y>366</y><w>234</w><h>297</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>872</x><y>408</y><w>208</w><h>264</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=*
-- mElems</panel_attributes><additional_attributes>230;300;190;300;190;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>399</x><y>258</y><w>225</w><h>81</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+- mElems</panel_attributes><additional_attributes>230;300;190;300;190;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>368</x><y>312</y><w>200</w><h>72</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 IPlaylistVisitor
 -
 /+ Visit(Song): void = 0/
@@ -55,7 +55,7 @@ IPlaylistVisitor
 /+ Visit(Collection): void = 0/
 
 
-bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>354</x><y>123</y><w>270</w><h>126</h></coordinates><panel_attributes>MusicPlayer
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>328</x><y>192</y><w>240</w><h>112</h></coordinates><panel_attributes>MusicPlayer
 -
 + Add(PlaylistElement): void
 + Remove(PlaylistElement): void
@@ -66,10 +66,10 @@ bg=blue</panel_attributes><additional_attributes></additional_attributes></eleme
 + Search(searchPattern: std::string): SearchVisitor
 
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>615</x><y>150</y><w>171</w><h>207</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>560</x><y>216</y><w>152</w><h>184</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=*
-- mElems</panel_attributes><additional_attributes>10;10;120;10;120;210</additional_attributes></element><element><id>UMLClass</id><coordinates><x>210</x><y>465</y><w>297</w><h>135</h></coordinates><panel_attributes>SearchVisitor
+- mElems</panel_attributes><additional_attributes>10;10;120;10;120;210</additional_attributes></element><element><id>UMLClass</id><coordinates><x>200</x><y>496</y><w>264</w><h>120</h></coordinates><panel_attributes>SearchVisitor
 -
 - mSearchPattern: std::string
 -
@@ -81,7 +81,7 @@ m2=*
 + cbegin(): std::const_iterator&lt;std::vector&lt;PlaylistElement&gt;&gt;
 + cend(): std::const_iterator&lt;std::vector&lt;PlaylistElement&gt;&gt;
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>282</x><y>357</y><w>225</w><h>99</h></coordinates><panel_attributes>PrintVisitor
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>264</x><y>400</y><w>200</w><h>88</h></coordinates><panel_attributes>PrintVisitor
 -
 - mStream: std::ostream
 -
@@ -90,30 +90,30 @@ bg=green</panel_attributes><additional_attributes></additional_attributes></elem
 + Visit(Album): void
 + Visit(Collection): void
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>456</y><w>270</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>488</y><w>240</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 - mElemsFound
 m1=1
-m2=*</panel_attributes><additional_attributes>10;50;280;50;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>330</y><w>90</w><h>333</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>80;10;80;350;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>384</y><w>90</w><h>27</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>80;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>678</x><y>456</y><w>171</w><h>171</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>170;10;170;110;10;110;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>822</x><y>546</y><w>441</w><h>81</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>470;70;470;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>921</x><y>6</y><w>117</w><h>45</h></coordinates><panel_attributes>
+m2=*</panel_attributes><additional_attributes>10;50;280;50;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>376</y><w>64</w><h>296</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>60;10;60;350;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>424</y><w>64</w><h>24</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>60;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>616</x><y>488</y><w>152</w><h>152</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>170;10;170;110;10;110;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>568</y><w>392</w><h>72</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>470;70;470;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>832</x><y>88</y><w>104</w><h>40</h></coordinates><panel_attributes>
 Object
 
-bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>768</x><y>645</y><w>117</w><h>45</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>656</y><w>80</w><h>40</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=*
-- mSongs</panel_attributes><additional_attributes>110;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>975</x><y>546</y><w>27</w><h>81</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>228</x><y>195</y><w>144</w><h>288</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;300;10;10;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>291</x><y>222</y><w>81</w><h>153</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;150;10;10;70;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>102</x><y>753</y><w>405</w><h>72</h></coordinates><panel_attributes>PlaylistFactory
+- mSongs</panel_attributes><additional_attributes>80;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>880</x><y>568</y><w>24</w><h>72</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>10;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>216</x><y>256</y><w>128</w><h>256</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;300;10;10;140;10</additional_attributes></element><element><id>Relation</id><coordinates><x>272</x><y>280</y><w>72</w><h>136</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;150;10;10;70;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>104</x><y>752</y><w>360</w><h>64</h></coordinates><panel_attributes>PlaylistFactory
 -
 + CreateAlbum(name: std::string, author: std::string): PlaylistElement
-+ CreateSong(name: std::string, Album): PlaylistElement
++ CreateSong(name: std::string, duration: size_t, Album): PlaylistElement
 + CreateCollection(name: std::string): PlaylistElement
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>726</y><w>207</w><h>54</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>210;10;210;40;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>726</y><w>513</w><h>63</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>550;10;550;50;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>681</y><w>765</w><h>117</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>830;10;830;110;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>831</x><y>24</y><w>108</w><h>333</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>100;10;10;10;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>471</x><y>24</y><w>387</w><h>117</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>410;10;10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>309</x><y>24</y><w>189</w><h>351</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>190;10;10;10;10;370</additional_attributes></element><element><id>Relation</id><coordinates><x>246</x><y>24</y><w>90</w><h>459</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;490</additional_attributes></element><element><id>Relation</id><coordinates><x>183</x><y>24</y><w>90</w><h>603</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;650</additional_attributes></element><element><id>Relation</id><coordinates><x>579</x><y>330</y><w>153</w><h>72</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;10;10;60;150;60</additional_attributes></element><element><id>Relation</id><coordinates><x>768</x><y>681</y><w>117</w><h>36</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;friend&gt;&gt;</panel_attributes><additional_attributes>10;20;110;20</additional_attributes></element><element><id>Relation</id><coordinates><x>615</x><y>294</y><w>72</w><h>333</h></coordinates><panel_attributes>lt=&lt;..
-&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>30;350;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>633</x><y>564</y><w>306</w><h>63</h></coordinates><panel_attributes>lt=&lt;..</panel_attributes><additional_attributes>320;50;320;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>912</x><y>564</y><w>306</w><h>63</h></coordinates><panel_attributes>lt=&lt;..</panel_attributes><additional_attributes>320;50;320;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>174</x><y>609</y><w>333</w><h>117</h></coordinates><panel_attributes>DurationVisitor
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>728</y><w>184</w><h>48</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>210;10;210;40;10;40</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>728</y><w>456</w><h>56</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>550;10;550;50;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>688</y><w>680</w><h>104</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;create&gt;&gt;</panel_attributes><additional_attributes>830;10;830;110;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>104</y><w>96</w><h>296</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>100;10;10;10;10;350</additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>104</y><w>344</w><h>104</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>410;10;10;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>288</x><y>104</y><w>168</w><h>312</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>190;10;10;10;10;370</additional_attributes></element><element><id>Relation</id><coordinates><x>232</x><y>104</y><w>80</w><h>408</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;490</additional_attributes></element><element><id>Relation</id><coordinates><x>176</x><y>104</y><w>80</w><h>536</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;650</additional_attributes></element><element><id>Relation</id><coordinates><x>528</x><y>376</y><w>136</w><h>64</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>10;10;10;60;150;60</additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>688</y><w>80</w><h>32</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;friend&gt;&gt;</panel_attributes><additional_attributes>10;20;80;20</additional_attributes></element><element><id>Relation</id><coordinates><x>560</x><y>344</y><w>64</w><h>296</h></coordinates><panel_attributes>lt=&lt;..
+&lt;&lt;use&gt;&gt;</panel_attributes><additional_attributes>30;350;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>576</x><y>584</y><w>272</w><h>56</h></coordinates><panel_attributes>lt=&lt;..</panel_attributes><additional_attributes>320;50;320;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>824</x><y>584</y><w>272</w><h>56</h></coordinates><panel_attributes>lt=&lt;..</panel_attributes><additional_attributes>320;50;320;10;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>168</x><y>624</y><w>296</w><h>104</h></coordinates><panel_attributes>DurationVisitor
 -
 - mDuration: size_t
 -
@@ -123,14 +123,14 @@ bg=green</panel_attributes><additional_attributes></additional_attributes></elem
 
 + GetDuration(): size_t
 
-bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>498</x><y>510</y><w>90</w><h>27</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>80;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>120</x><y>24</y><w>90</w><h>351</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;370</additional_attributes></element><element><id>UMLClass</id><coordinates><x>75</x><y>357</y><w>108</w><h>81</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>456</x><y>536</y><w>64</w><h>24</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>60;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>120</x><y>104</y><w>80</w><h>312</h></coordinates><panel_attributes>lt=-</panel_attributes><additional_attributes>80;10;10;10;10;370</additional_attributes></element><element><id>UMLClass</id><coordinates><x>80</x><y>400</y><w>96</w><h>72</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
 &lt;&lt;template T&gt;&gt;
 SingletonBase
 -
 _+ GetInstance(): T_
 /# SingletonBase/
 
-bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>174</x><y>366</y><w>108</w><h>81</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
+bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>168</x><y>408</y><w>96</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-
 m1=1
 m2=1
-_- mInstance_</panel_attributes><additional_attributes>10;10;40;10;40;60;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>120</x><y>429</y><w>27</w><h>342</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;360</additional_attributes></element></diagram>
+_- mInstance_</panel_attributes><additional_attributes>10;10;40;10;40;60;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>120</x><y>464</y><w>24</w><h>304</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;360</additional_attributes></element></diagram>
