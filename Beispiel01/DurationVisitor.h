@@ -3,7 +3,7 @@
 
 #include "IPlaylistVisitor.h"
 
-class DurationVisitor : public IPlaylistVisitor
+class DurationVisitor : public IPlaylistVisitor, public Object
 {
 public:
 
