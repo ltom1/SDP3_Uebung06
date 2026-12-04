@@ -8,7 +8,7 @@ Album::Album(std::string const& name, std::string const& artist) :
 
 void Album::Accept(IPlaylistVisitor& visitor) const
 {
-	visitor.Visit(std::make_shared<Album>(*this));
+	visitor.Visit(*this);
 	for (auto elem : mSongs)
 	{
 		elem->Accept(visitor);

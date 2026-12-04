@@ -21,6 +21,13 @@ public:
 	/// @brief std::shared_ptr of this class
 	using SPtr = std::shared_ptr<Song>;
 
+	/// @brief CTor
+	/// @param[in] name The Title of the Song
+	/// @param[in] duration The duration of the Song
+	/// 
+	/// Consturctes a Songs that Belongs to no Album
+	/// therefore it has also no interpret
+	Song(std::string const& name, size_t const duration);
 
 	/// @brief Accepts a Visitor
 	/// @param[in] visitor The Visitor to accept
@@ -42,19 +49,15 @@ public:
 	/// @returns The duration of the Song
 	size_t GetDuration() const;
 
-
-	
-
-	
-	// DAS HIER BENUTZEN UND AUCH GLEICH SHAREDPTR ERHALTEN!!
-	static SPtr MakeSong(std::string const& name, size_t const duration, std::weak_ptr<Album> album);
-
-	// DAS NICHT BENUTZTEN, BÖSE!!!
-	/// @brief CTor
+	/// @brief Constructes a Song that belongs to an Album
 	/// @param[in] name The Title of the Song
 	/// @param[in] duration The duration of the Song
 	/// @param[in] album The album the Song belongs to
-	Song(std::string const& name, size_t const duration, std::weak_ptr<Album> album);
+	/// 
+	/// A Song Constructed with this method stores information about the Album 
+	/// it belongs to. Also a reference to that Song will be added to the associated Album
+	static SPtr Construct(std::string const& name, size_t const duration, std::weak_ptr<Album> album);
+
 
 private:
 
@@ -62,6 +65,8 @@ private:
 	size_t const mDuration;
 
 	/// @brief The Album the Song belongs to
+	///
+	/// Gets initilaized with nullptr (no Album)
 	std::weak_ptr<Album> mAlbum;
 
 };

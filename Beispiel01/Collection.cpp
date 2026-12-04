@@ -6,7 +6,7 @@ Collection::Collection(std::string const& name) :
 
 void Collection::Accept(IPlaylistVisitor& visitor) const
 {
-	visitor.Visit(std::make_shared<Collection>(*this));
+	visitor.Visit(*this);
 
 	for (auto elem : mElems)
 	{

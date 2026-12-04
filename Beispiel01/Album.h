@@ -13,9 +13,6 @@
 class Album : public PlaylistElement
 {
 public:
-	// gets Song access to Album::Add
-	friend class Song;
-
 	/// @brief std::weak_ptr of this class
 	using WPtr = std::weak_ptr<Album>;
 	
@@ -36,7 +33,8 @@ public:
 	/// @returns The artist of the Album
 	std::string_view GetArtist() const;
 
-
+	// gets Song access to Album::Add
+	friend Song::SPtr Song::Construct(std::string const& name, size_t const duration, WPtr album);
 private:
 	
 	/// @brief Adds a Song to the Album

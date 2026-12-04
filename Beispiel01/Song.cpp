@@ -6,15 +6,15 @@ static std::string const cErrNoArtist = "unknown artist";
 static std::string const cErrNoAlbum = "unknown album";
 static std::string const cErrAlbumDeleted = "Album does not exist anymore.";
 
-Song::Song(std::string const& name, size_t const duration, std::weak_ptr<Album> album) :
+Song::Song(std::string const& name, size_t const duration) :
 	PlaylistElement{ name },
-	mDuration{ duration },
-	mAlbum{ album }
+	mDuration{ duration }
 {}
 
-void Song::Accept(IPlaylistVisitor & visitor) const
+void Song::Accept(IPlaylistVisitor& visitor) const
 {
-	visitor.Visit(std::make_shared<Song>(*this));
+	visitor.Visit(*this);
+	
 }
 
 std::string_view Song::GetSongName() const
@@ -53,18 +53,18 @@ size_t Song::GetDuration() const
 	return mDuration;
 }
 
-Song::SPtr Song::MakeSong(std::string const& name, size_t const duration, std::weak_ptr<Album> album)
+Song::SPtr Song::Construct(std::string const& name, size_t const duration, Album::WPtr album)
 {
-	SPtr song = std::make_shared<Song>(name, duration, album);
-
-	if (auto alb = song->mAlbum.lock())
+	
+	if (Album::SPtr sharedAlbum = album.lock())
 	{
-		alb->Add(song);
+		SPtr newSong = std::make_shared<Song>(name, duration); // Make song with CTor
+		
+		sharedAlbum->Add(newSong); // add Song to existing album
 	}
 	else
 	{
-		throw std::runtime_error(cErrAlbumDeleted);
+		throw std::invalid_argument(cErrAlbumDeleted);
 	}
 
-	return song;
 }

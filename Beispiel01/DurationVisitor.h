@@ -11,23 +11,23 @@ public:
 	/// @param[in] the Song to visit
 	/// 
 	/// Determines the lenght of a Song and stores it internally
-	void Visit(Song::SPtr song) override;
+	void Visit(Song const& song) override;
 	
 	/// @brief Visits an Album
 	/// @param[in] the Album to visit
 	/// 
 	/// Determines the lenght of an Album and stores it internally
-	void Visit(Album::SPtr album) override;
+	void Visit(Album const& album) override;
 
 	/// @brief Visits a Collection
 	/// @param[in] the Collection to visit
 	/// 
 	/// Determines the lenght of a Collection and stores it internally
-	void Visit(Collection::SPtr collection) override;
+	void Visit(Collection const& collection) override;
 
 
 	/// @returns the duration of the visited element
-	size_t GetDuration();
+	size_t GetDuration() const;
 
 
 private:

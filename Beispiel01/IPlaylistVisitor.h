@@ -18,19 +18,19 @@ public:
 	/// @param[in] the Song to visit
 	/// 
 	/// Performs specific operations on the Song
-	virtual void Visit(Song::SPtr song) = 0;
+	virtual void Visit(Song const& song) = 0 ;
 
 	/// @brief Visits an Album
 	/// @param[in] the Album to visit
 	/// 
 	/// Performs specific operations on the Album
-	virtual void Visit(Album::SPtr album) = 0;
+	virtual void Visit(Album const& album) = 0;
 	
 	/// @brief Visits a Collection
 	/// @param[in] the Collection to visit
 	/// 
 	/// Performs specific operations on the Collection
-	virtual void Visit(Collection::SPtr collection) = 0;
+	virtual void Visit(Collection const& collection) = 0;
 
 };
 
