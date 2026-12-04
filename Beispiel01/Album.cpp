@@ -13,11 +13,17 @@ void Album::Accept(IPlaylistVisitor& visitor) const
 	{
 		elem->Accept(visitor);
 	}
+	visitor.Leave(*this);
 }
 
 std::string_view Album::GetArtist() const
 {
 	return mArtist;
+}
+
+size_t Album::GetSongCount() const
+{
+	return mSongs.size();
 }
 
 void Album::Add(Song::SPtr song)

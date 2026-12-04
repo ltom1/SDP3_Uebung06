@@ -32,6 +32,18 @@ public:
 	/// Performs specific operations on the Collection
 	virtual void Visit(Collection const& collection) = 0;
 
+	/// @brief Leaves an Album
+	/// @param[in] the Album to leave
+	/// 
+	/// Performs specific operations after visiting an Album
+	virtual void Leave(Album const& album) = 0;
+
+	/// @brief Leaves a Collection
+	/// @param[in] the Collection to leave
+	/// 
+	/// Performs specific operations after visiting a Collection
+	virtual void Leave(Collection const& collection) = 0;
+
 };
 
 #endif

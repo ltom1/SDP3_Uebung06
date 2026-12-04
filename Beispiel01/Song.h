@@ -35,9 +35,6 @@ public:
 	/// Processes the operation of the corresponding Visitor to the Song
 	void Accept(IPlaylistVisitor& visitor) const override;
 
-	/// @returns The title of the Song
-	std::string_view GetSongName() const;
-
 	/// @returns The name of the Album the Song belongs to
 	std::string_view GetAlbumName() const;
 

@@ -33,6 +33,9 @@ public:
 	/// @returns The artist of the Album
 	std::string_view GetArtist() const;
 
+	/// @returns The the number of Songs in the Album
+	size_t GetSongCount() const;
+
 	// gets Song access to Album::Add
 	friend Song::SPtr Song::Construct(std::string const& name, size_t const duration, WPtr album);
 private:

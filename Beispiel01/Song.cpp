@@ -17,11 +17,6 @@ void Song::Accept(IPlaylistVisitor& visitor) const
 	
 }
 
-std::string_view Song::GetSongName() const
-{
-	return GetName();
-}
-
 std::string_view Song::GetAlbumName() const
 {
 	if (auto album = mAlbum.lock())
@@ -60,7 +55,9 @@ Song::SPtr Song::Construct(std::string const& name, size_t const duration, Album
 	{
 		SPtr newSong = std::make_shared<Song>(name, duration); // Make song with CTor
 		
-		sharedAlbum->Add(newSong); // add Song to existing album
+		sharedAlbum->Add(newSong); // add song to existing album
+		newSong->mAlbum = album;
+		return newSong;
 	}
 	else
 	{

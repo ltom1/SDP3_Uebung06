@@ -1,9 +1,9 @@
-#ifndef DURATIONVISITOR_H
-#define DURATIONVISITOR_H
+#ifndef ACCUMULATEVISITOR_H
+#define ACCUMULATEVISITOR_H
 
 #include "IPlaylistVisitor.h"
 
-class DurationVisitor : public IPlaylistVisitor, public Object
+class AccumulateVisitor : public IPlaylistVisitor, public Object
 {
 public:
 
@@ -25,15 +25,32 @@ public:
 	/// Determines the lenght of a Collection and stores it internally
 	void Visit(Collection const& collection) override;
 
+	/// @brief Leaves an Album
+	/// @param[in] the Album to leave
+	/// 
+	/// Performs specific operations after visiting an Album
+	void Leave(Album const& album) override;
+
+	/// @brief Leaves a Collection
+	/// @param[in] the Collection to leave
+	/// 
+	/// Performs specific operations after visiting a Collection
+	void Leave(Collection const& collection) override;
+
 
 	/// @returns the duration of the visited element
 	size_t GetDuration() const;
+
+	size_t GetSongCount() const;
 
 
 private:
 
 	/// @brief The duration of the visited element
 	size_t mDuration = 0;
+
+	/// @brief A counter for visited Songs
+	size_t mSongCount = 0;
 };
 
 #endif

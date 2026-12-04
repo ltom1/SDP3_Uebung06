@@ -12,6 +12,7 @@ void Collection::Accept(IPlaylistVisitor& visitor) const
 	{
 		elem->Accept(visitor);
 	}
+	visitor.Leave(*this);
 }
 
 void Collection::Add(PlaylistElement::SPtr song)

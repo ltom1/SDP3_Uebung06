@@ -11,13 +11,10 @@
     <ClCompile Include="SearchVisitor.cpp">
       <Filter>Implementation</Filter>
     </ClCompile>
-    <ClCompile Include="DurationVisitor.cpp">
+    <ClCompile Include="AccumulateVisitor.cpp">
       <Filter>Implementation</Filter>
     </ClCompile>
     <ClCompile Include="PlaylistFactory.cpp">
-      <Filter>Implementation</Filter>
-    </ClCompile>
-    <ClCompile Include="SongRepository.cpp">
       <Filter>Implementation</Filter>
     </ClCompile>
     <ClCompile Include="PlaylistElement.cpp">
@@ -63,13 +60,10 @@
     <ClInclude Include="SearchVisitor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="DurationVisitor.h">
+    <ClInclude Include="AccumulateVisitor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PlaylistFactory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="SongRepository.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PlaylistElement.h">
