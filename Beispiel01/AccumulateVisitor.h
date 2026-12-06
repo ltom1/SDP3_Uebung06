@@ -38,9 +38,12 @@ public:
 	void Leave(Collection const& collection) override;
 
 
-	/// @returns the duration of the visited element
+	/// @brief Gets the total duration of all visited Songs.
+	/// @returns The total duration of all visited Songs.
 	size_t GetDuration() const;
 
+	/// @brief Gets the number of Songs that were visited.
+	/// @returns The number of Songs that were visited.
 	size_t GetSongCount() const;
 
 
