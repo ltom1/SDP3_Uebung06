@@ -44,6 +44,12 @@ public:
 	/// Performs specific operations after visiting a Collection
 	virtual void Leave(Collection const& collection) = 0;
 
+	/// @brief Virtual DTor.
+	virtual ~IPlaylistVisitor() = default;
+	/// @brief Disallow copying.
+	IPlaylistVisitor(IPlaylistVisitor const&) = delete;
+	/// @brief Disallow assignment;
+	IPlaylistVisitor& operator=(IPlaylistVisitor const&) = delete;
 };
 
 #endif

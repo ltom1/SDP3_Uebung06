@@ -31,6 +31,10 @@ public:
 	/// Processes the operation of the corresponding Visitor to the element
 	virtual void Accept(IPlaylistVisitor& visitor) const = 0;
 
+	/// @brief Disallow copying.
+	PlaylistElement(PlaylistElement const&) = delete;
+	/// @brief Disallow assignment;
+	PlaylistElement& operator=(PlaylistElement const&) = delete;
 
 protected:
 	
