@@ -12,7 +12,7 @@ void Collection::Accept(IPlaylistVisitor& visitor) const
 {
 	visitor.Visit(*this);
 
-	for (auto elem : mElems)
+	for (auto const& elem : mElems)
 	{
 		if (!elem) continue; // Should not happen.
 
@@ -21,9 +21,9 @@ void Collection::Accept(IPlaylistVisitor& visitor) const
 	visitor.Leave(*this);
 }
 
-void Collection::Add(PlaylistElement::SPtr song)
+void Collection::Add(PlaylistElement::SPtr elem)
 {
-	if (!song) throw std::invalid_argument(cErrNullptr);
+	if (!elem) throw std::invalid_argument(cErrNullptr);
 
-	mElems.emplace_back(song);
+	mElems.emplace_back(std::move(elem));
 }

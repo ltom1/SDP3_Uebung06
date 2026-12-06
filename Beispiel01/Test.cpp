@@ -305,7 +305,7 @@ TEST(PrintVisitor, Complex) {
 	c1->Add(s11);
 
 	c1->Accept(pv);
-	EXPECT_EQ(ost.str(), "Collection: Collection1 (15 Songs) << 06:05\n  1. Song21 << 00:21 << Artist2\n   Collection: Collection2 (10 Songs) << 03:57\n      Album: Album1 (2 Songs) << 00:23\n        2. Song11 << 00:11 << Artist1\n        3. Song12 << 00:12 << Artist1\n     4. Song22 << 00:22 << Artist2\n      Collection: Collection3 (3 Songs) << 01:14\n         Album: Album2 (2 Songs) << 00:43\n           5. Song21 << 00:21 << Artist2\n           6. Song22 << 00:22 << Artist2\n         Album: Album4 (0 Songs) << 00:00\n        7. Song31 << 00:31 << Artist3\n      Album: Album3 (3 Songs) << 01:36\n        8. Song31 << 00:31 << Artist3\n        9. Song32 << 00:32 << Artist3\n       10. Song33 << 00:33 << Artist3\n      Collection: Collection4 (0 Songs) << 00:00\n    11. Song22 << 00:22 << Artist2\n   Album: Album3 (3 Songs) << 01:36\n    12. Song31 << 00:31 << Artist3\n    13. Song32 << 00:32 << Artist3\n    14. Song33 << 00:33 << Artist3\n 15. Song11 << 00:11 << Artist1\n");
+	EXPECT_EQ(ost.str(), "Collection: Collection1 (15 Songs) << 06:05\n  1. Song21 << 00:21 << Artist2\n  Collection: Collection2 (10 Songs) << 03:57\n    Album: Album1 (2 Songs) << 00:23\n      2. Song11 << 00:11 << Artist1\n      3. Song12 << 00:12 << Artist1\n    4. Song22 << 00:22 << Artist2\n    Collection: Collection3 (3 Songs) << 01:14\n      Album: Album2 (2 Songs) << 00:43\n        5. Song21 << 00:21 << Artist2\n        6. Song22 << 00:22 << Artist2\n      Album: Album4 (0 Songs) << 00:00\n      7. Song31 << 00:31 << Artist3\n    Album: Album3 (3 Songs) << 01:36\n      8. Song31 << 00:31 << Artist3\n      9. Song32 << 00:32 << Artist3\n     10. Song33 << 00:33 << Artist3\n    Collection: Collection4 (0 Songs) << 00:00\n   11. Song22 << 00:22 << Artist2\n  Album: Album3 (3 Songs) << 01:36\n   12. Song31 << 00:31 << Artist3\n   13. Song32 << 00:32 << Artist3\n   14. Song33 << 00:33 << Artist3\n 15. Song11 << 00:11 << Artist1\n");
 	cout << ost.str();
 	ost.str("");
 }
@@ -333,7 +333,7 @@ TEST(PrintVisitor, Example) {
 	a2->Accept(pv);
 	c->Accept(pv);
 
-	EXPECT_EQ(ost.str(), "Album: All Along the Watchtower (3 Songs) << 09:34\n  1. Pride << 03:22 << U2\n  2. Angel of Harlem << 03:12 << U2\n  3. All I want is you << 03:00 << U2\nAlbum: Best of 2010 (3 Songs) << 10:30\n  4. Highway Hell << 04:05 << AC/DC\n  5. Thunderstruck << 03:20 << AC/DC\n  6. Runaway Train << 03:05 << AC/DC\nCollection: My own Party Hits (4 Songs) << 13:52\n  7. Pride << 03:22 << U2\n   Album: Best of 2010 (3 Songs) << 10:30\n     8. Highway Hell << 04:05 << AC/DC\n     9. Thunderstruck << 03:20 << AC/DC\n    10. Runaway Train << 03:05 << AC/DC\n");
+	EXPECT_EQ(ost.str(), "Album: All Along the Watchtower (3 Songs) << 09:34\n  1. Pride << 03:22 << U2\n  2. Angel of Harlem << 03:12 << U2\n  3. All I want is you << 03:00 << U2\nAlbum: Best of 2010 (3 Songs) << 10:30\n  4. Highway Hell << 04:05 << AC/DC\n  5. Thunderstruck << 03:20 << AC/DC\n  6. Runaway Train << 03:05 << AC/DC\nCollection: My own Party Hits (4 Songs) << 13:52\n  7. Pride << 03:22 << U2\n  Album: Best of 2010 (3 Songs) << 10:30\n    8. Highway Hell << 04:05 << AC/DC\n    9. Thunderstruck << 03:20 << AC/DC\n   10. Runaway Train << 03:05 << AC/DC\n");
 	cout << ost.str();
 	ost.str("");
 }
@@ -478,7 +478,7 @@ TEST(MusicPlayer, Example) {
 	mp.Add(c);
 
 	mp.Play(ost);
-	EXPECT_EQ(ost.str(), "Album: All Along the Watchtower (3 Songs) << 09:34\n  1. Pride << 03:22 << U2\n  2. Angel of Harlem << 03:12 << U2\n  3. All I want is you << 03:00 << U2\nAlbum: Best of 2010 (3 Songs) << 10:30\n  4. Highway to Hell << 04:05 << AC/DC\n  5. Thunderstruck << 03:20 << AC/DC\n  6. Runaway Train << 03:05 << AC/DC\nCollection: My own Party Hits (4 Songs) << 13:52\n  7. Pride << 03:22 << U2\n   Album: Best of 2010 (3 Songs) << 10:30\n     8. Highway to Hell << 04:05 << AC/DC\n     9. Thunderstruck << 03:20 << AC/DC\n    10. Runaway Train << 03:05 << AC/DC\n");
+	EXPECT_EQ(ost.str(), "Album: All Along the Watchtower (3 Songs) << 09:34\n  1. Pride << 03:22 << U2\n  2. Angel of Harlem << 03:12 << U2\n  3. All I want is you << 03:00 << U2\nAlbum: Best of 2010 (3 Songs) << 10:30\n  4. Highway to Hell << 04:05 << AC/DC\n  5. Thunderstruck << 03:20 << AC/DC\n  6. Runaway Train << 03:05 << AC/DC\nCollection: My own Party Hits (4 Songs) << 13:52\n  7. Pride << 03:22 << U2\n  Album: Best of 2010 (3 Songs) << 10:30\n    8. Highway to Hell << 04:05 << AC/DC\n    9. Thunderstruck << 03:20 << AC/DC\n   10. Runaway Train << 03:05 << AC/DC\n");
 	cout << ost.str();
 	ost.str("");
 
@@ -488,4 +488,11 @@ TEST(MusicPlayer, Example) {
 	ost.str("");
 
 	EXPECT_EQ(mp.GetDuration(), 2036);
+
+	mp.Remove(a1);
+	mp.Remove(a2);
+	mp.Play(ost);
+	EXPECT_EQ(ost.str(), "Collection: My own Party Hits (4 Songs) << 13:52\n  1. Pride << 03:22 << U2\n  Album: Best of 2010 (3 Songs) << 10:30\n    2. Highway to Hell << 04:05 << AC/DC\n    3. Thunderstruck << 03:20 << AC/DC\n    4. Runaway Train << 03:05 << AC/DC\n");
+	cout << ost.str();
+	ost.str("");
 }

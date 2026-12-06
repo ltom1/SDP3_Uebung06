@@ -31,7 +31,7 @@ public:
 	/// @brief Searches through all PlaylistElement objects and prints their name to the stream if the name contains the search pattern.
 	/// @param[in] searchPattern The pattern to search for.
 	/// @param[inout] ost The std::ostream to print the output to.
-	void Search(std::string const& searchPattern, std::ostream& ost);
+	void Search(std::string const& searchPattern, std::ostream& ost) const;
 
 	/// @brief Calculates the total duration of ALL PlaylistElement objects in the top-level list.
 	/// @returns The total duration in seconds.

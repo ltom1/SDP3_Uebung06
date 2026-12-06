@@ -60,7 +60,7 @@ private:
 	size_t mIndent = 0;
 
 	/// @brief Constant for the indentation width (in spaces).
-	static size_t constexpr INDENT_WIDTH = 3;
+	static size_t constexpr INDENT_WIDTH = 2;
 
 	/// @brief The std::ostream to print the data to.
 	std::ostream& mStream;

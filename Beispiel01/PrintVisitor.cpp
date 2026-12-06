@@ -2,6 +2,7 @@
 #include "AccumulateVisitor.h"
 #include <ostream>
 #include <format>
+#include <cassert>
 
 static auto constexpr cErrOst = "Bad ostream";
 
@@ -15,7 +16,7 @@ void PrintVisitor::Visit(Song const& song)
 {
 	mStream << std::format("{:>{}}. {} << {} << {}\n",
 		++mSongNum,
-		mIndent,
+		mIndent + 1,
 		song.GetName(),
 		FormatDuration(song.GetDuration()),
 		song.GetArtist()
@@ -60,11 +61,13 @@ void PrintVisitor::Visit(Collection const& collection)
 
 void PrintVisitor::Leave(Album const& album)
 {
+	assert(mIndent >= INDENT_WIDTH);
 	mIndent -= PrintVisitor::INDENT_WIDTH;
 }
 
 void PrintVisitor::Leave(Collection const& collection)
 {
+	assert(mIndent >= INDENT_WIDTH);
 	mIndent -= PrintVisitor::INDENT_WIDTH;
 }
 

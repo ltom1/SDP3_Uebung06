@@ -28,17 +28,19 @@ void MusicPlayer::Play(std::ostream& ost) const
 	PrintVisitor pv{ ost };
 	for (auto const& elem : mElems)
 	{
+		if (!elem) continue; // Should not happen.
 		elem->Accept(pv);
 	}
 }
 
-void MusicPlayer::Search(std::string const& searchPattern, std::ostream& ost)
+void MusicPlayer::Search(std::string const& searchPattern, std::ostream& ost) const
 {
 	if (!ost.good()) throw std::invalid_argument(cErrOstream);
 
 	SearchVisitor sv{ searchPattern };
 	for (auto const& elem : mElems)
 	{
+		if (!elem) continue; // Should not happen.
 		elem->Accept(sv);
 	}
 
@@ -53,6 +55,7 @@ size_t MusicPlayer::GetDuration() const
 
 	for (auto const& elem : mElems)
 	{
+		if (!elem) continue; // Should not happen.
 		elem->Accept(am);
 	}
 	
