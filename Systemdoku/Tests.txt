@@ -1,0 +1,143 @@
+Visual Leak Detector read settings from: C:\Program Files (x86)\Visual Leak Detector\vld.ini
+Visual Leak Detector Version 2.5.1 installed.
+Running main() from D:\a\_work\1\s\googletest\googletest\src\gtest_main.cc
+[==========] Running 18 tests from 8 test cases.
+[----------] Global test environment set-up.
+[----------] 1 test from AccumulateVisitor
+[ RUN      ] AccumulateVisitor.Test
+[       OK ] AccumulateVisitor.Test (0 ms)
+[----------] 1 test from AccumulateVisitor (0 ms total)
+
+[----------] 2 tests from Song
+[ RUN      ] Song.CTor
+[       OK ] Song.CTor (0 ms)
+[ RUN      ] Song.Construct
+[       OK ] Song.Construct (0 ms)
+[----------] 2 tests from Song (2 ms total)
+
+[----------] 2 tests from Album
+[ RUN      ] Album.Empty
+[       OK ] Album.Empty (1 ms)
+[ RUN      ] Album.WithSongs
+[       OK ] Album.WithSongs (1 ms)
+[----------] 2 tests from Album (2 ms total)
+
+[----------] 3 tests from Collection
+[ RUN      ] Collection.Nullptr
+[       OK ] Collection.Nullptr (0 ms)
+[ RUN      ] Collection.Empty
+[       OK ] Collection.Empty (1 ms)
+[ RUN      ] Collection.WithElements
+[       OK ] Collection.WithElements (1 ms)
+[----------] 3 tests from Collection (2 ms total)
+
+[----------] 1 test from PlaylistFactory
+[ RUN      ] PlaylistFactory.Creation
+[       OK ] PlaylistFactory.Creation (0 ms)
+[----------] 1 test from PlaylistFactory (0 ms total)
+
+[----------] 3 tests from PrintVisitor
+[ RUN      ] PrintVisitor.One
+Collection: Collection (0 Songs) << 00:00
+Album: Album (0 Songs) << 00:00
+1. Song1 << 01:51 << unknown artist
+2. Song2 << 03:42 << Artist
+[       OK ] PrintVisitor.One (1 ms)
+[ RUN      ] PrintVisitor.Complex
+Collection: Collection1 (15 Songs) << 06:05
+  1. Song21 << 00:21 << Artist2
+  Collection: Collection2 (10 Songs) << 03:57
+    Album: Album1 (2 Songs) << 00:23
+      2. Song11 << 00:11 << Artist1
+      3. Song12 << 00:12 << Artist1
+    4. Song22 << 00:22 << Artist2
+    Collection: Collection3 (3 Songs) << 01:14
+      Album: Album2 (2 Songs) << 00:43
+        5. Song21 << 00:21 << Artist2
+        6. Song22 << 00:22 << Artist2
+      Album: Album4 (0 Songs) << 00:00
+      7. Song31 << 00:31 << Artist3
+    Album: Album3 (3 Songs) << 01:36
+      8. Song31 << 00:31 << Artist3
+      9. Song32 << 00:32 << Artist3
+     10. Song33 << 00:33 << Artist3
+    Collection: Collection4 (0 Songs) << 00:00
+   11. Song22 << 00:22 << Artist2
+  Album: Album3 (3 Songs) << 01:36
+   12. Song31 << 00:31 << Artist3
+   13. Song32 << 00:32 << Artist3
+   14. Song33 << 00:33 << Artist3
+ 15. Song11 << 00:11 << Artist1
+[       OK ] PrintVisitor.Complex (2 ms)
+[ RUN      ] PrintVisitor.Example
+Album: All Along the Watchtower (3 Songs) << 09:34
+  1. Pride << 03:22 << U2
+  2. Angel of Harlem << 03:12 << U2
+  3. All I want is you << 03:00 << U2
+Album: Best of 2010 (3 Songs) << 10:30
+  4. Highway Hell << 04:05 << AC/DC
+  5. Thunderstruck << 03:20 << AC/DC
+  6. Runaway Train << 03:05 << AC/DC
+Collection: My own Party Hits (4 Songs) << 13:52
+  7. Pride << 03:22 << U2
+  Album: Best of 2010 (3 Songs) << 10:30
+    8. Highway Hell << 04:05 << AC/DC
+    9. Thunderstruck << 03:20 << AC/DC
+   10. Runaway Train << 03:05 << AC/DC
+[       OK ] PrintVisitor.Example (1 ms)
+[----------] 3 tests from PrintVisitor (6 ms total)
+
+[----------] 3 tests from SearchVisitor
+[ RUN      ] SearchVisitor.EmptyStr
+[       OK ] SearchVisitor.EmptyStr (0 ms)
+[ RUN      ] SearchVisitor.Empty
+[       OK ] SearchVisitor.Empty (0 ms)
+[ RUN      ] SearchVisitor.Example
+Runaway Train
+All Along the Watchtower
+All I want is you
+Angel of Harlem
+Best of 2010
+Highway to Hell
+My own Party Hits
+[       OK ] SearchVisitor.Example (1 ms)
+[----------] 3 tests from SearchVisitor (3 ms total)
+
+[----------] 3 tests from MusicPlayer
+[ RUN      ] MusicPlayer.Nullptr
+[       OK ] MusicPlayer.Nullptr (0 ms)
+[ RUN      ] MusicPlayer.Empty
+Search for "a": Found medias:
+[       OK ] MusicPlayer.Empty (0 ms)
+[ RUN      ] MusicPlayer.Example
+Album: All Along the Watchtower (3 Songs) << 09:34
+  1. Pride << 03:22 << U2
+  2. Angel of Harlem << 03:12 << U2
+  3. All I want is you << 03:00 << U2
+Album: Best of 2010 (3 Songs) << 10:30
+  4. Highway to Hell << 04:05 << AC/DC
+  5. Thunderstruck << 03:20 << AC/DC
+  6. Runaway Train << 03:05 << AC/DC
+Collection: My own Party Hits (4 Songs) << 13:52
+  7. Pride << 03:22 << U2
+  Album: Best of 2010 (3 Songs) << 10:30
+    8. Highway to Hell << 04:05 << AC/DC
+    9. Thunderstruck << 03:20 << AC/DC
+   10. Runaway Train << 03:05 << AC/DC
+
+Search for "ai": Found medias:
+Runaway Train
+Collection: My own Party Hits (4 Songs) << 13:52
+  1. Pride << 03:22 << U2
+  Album: Best of 2010 (3 Songs) << 10:30
+    2. Highway to Hell << 04:05 << AC/DC
+    3. Thunderstruck << 03:20 << AC/DC
+    4. Runaway Train << 03:05 << AC/DC
+[       OK ] MusicPlayer.Example (2 ms)
+[----------] 3 tests from MusicPlayer (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 18 tests from 8 test cases ran. (27 ms total)
+[  PASSED  ] 18 tests.
+No memory leaks detected.
+Visual Leak Detector is now exiting.

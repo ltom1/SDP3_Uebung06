@@ -9,7 +9,7 @@
 /// @brief Visitor that prints all data inside of the PlaylistElement composite.
 /// 
 /// Prints all PlaylistElement objects.
-class PrintVisitor : public IPlaylistVisitor
+class PrintVisitor : public IPlaylistVisitor, public Object
 {
 public:
 	/// @brief CTor.

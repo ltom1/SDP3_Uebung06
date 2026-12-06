@@ -29,7 +29,7 @@
 	1 					% Übungsgruppe
 \end{textblock*}
 \begin{textblock*}{40mm}(155mm,70mm)
-	12					% Stunden
+	30					% Stunden
 \end{textblock*}
 
 % Inkludieren der Angabe
@@ -84,8 +84,8 @@
 \subsection{Aufwand}
 
 \begin{itemize}
-	\item \docauthor: geschätzt 12 Ph / tatsächlich 0 Ph
-	\item \doccoauthor: geschätzt 12 Ph / tatsächlich 0 Ph
+	\item \docauthor: geschätzt 12 Ph / tatsächlich 15 Ph
+	\item \doccoauthor: geschätzt 12 Ph / tatsächlich 15 Ph
 \end{itemize}
 
 \section{Anforderungsdefinition (Systemspezifikation)}
@@ -141,8 +141,39 @@ Das gezielte Entfernen einzelner \textbf{PlaylistElement}e weiter unten in der S
 Die HTML-Startdatei befindet sich im Verzeichnis \href{run:./../doxy/html/index.html}{./../doxy/html/index.html}
 
 \section{Testprotokollierung}
+Die Test wurden mit Google Test Suite direkt in Visual Studio durchgeführt:
+\testoutput{Systemdoku/Tests}
 
 \section{Quellcode}
+\subsection{Object}
+\h{Beispiel01/Object}
+
+\subsection{PlaylistElement}
+\cppmodule{Beispiel01/PlaylistElement}
+\subsubsection{Song}
+\cppmodule{Beispiel01/Song}
+\subsubsection{Album}
+\cppmodule{Beispiel01/Album}
+\subsubsection{Collection}
+\cppmodule{Beispiel01/Collection}
+
+\subsection{IPlaylistVisitor}
+\h{Beispiel01/IPlaylistVisitor}
+\subsubsection{AccumulateVisitor}
+\cppmodule{Beispiel01/AccumulateVisitor}
+\subsubsection{PrintVisitor}
+\cppmodule{Beispiel01/PrintVisitor}
+\subsubsection{SearchVisitor}
+\cppmodule{Beispiel01/SearchVisitor}
+
+\subsection{PlaylistFactory}
+\cppmodule{Beispiel01/PlaylistFactory}
+
+\subsection{MusicPlayer}
+\cppmodule{Beispiel01/MusicPlayer}
+
+\subsection{Testtreiber}
+\cpp{Beispiel01/Test}
 
 \end{document}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

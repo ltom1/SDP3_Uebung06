@@ -11,7 +11,7 @@
 /// @brief Visitor that searches for PlaylistElement objects with a specific pattern in their name.
 /// 
 /// Found PlaylistElement objects are stored in an internal data structure and are printable after the visits.
-class SearchVisitor : public IPlaylistVisitor
+class SearchVisitor : public IPlaylistVisitor, public Object
 {
 public:
 	/// @brief CTor.
